@@ -2,20 +2,17 @@ import time
 
 
 class StepRangeIterator:
-    """Итератор, хранящий текущую позицию обхода StepRange."""
+
 
     def __init__(self, start: int, stop: int, step: int) -> None:
-        """Запоминает границу, шаг и начальную позицию."""
         self.stop = stop
         self.step = step
         self.current = start
 
     def __iter__(self) -> "StepRangeIterator":
-        """Итератор возвращает сам себя."""
         return self
 
     def __next__(self) -> int:
-        """Возвращает следующее число или возбуждает StopIteration."""
         if self.step > 0 and self.current >= self.stop:
             raise StopIteration
 
@@ -28,10 +25,8 @@ class StepRangeIterator:
 
 
 class StepRange:
-    """Последовательность целых чисел с произвольным ненулевым шагом."""
 
     def __init__(self, start: int, stop: int, step: int = 1) -> None:
-        """Проверяет шаг и сохраняет параметры диапазона."""
         if step == 0:
             raise ValueError("Шаг не может быть равен нулю")
 
@@ -40,11 +35,9 @@ class StepRange:
         self.step = step
 
     def __iter__(self) -> StepRangeIterator:
-        """Каждый раз создает новый независимый итератор."""
         return StepRangeIterator(self.start, self.stop, self.step)
 
     def __len__(self) -> int:
-        """Вычисляет количество элементов по формуле, без перебора."""
         if self.step > 0:
             count = (self.stop - self.start + self.step - 1) // self.step
         else:
@@ -52,7 +45,6 @@ class StepRange:
         return max(0, count)
 
     def __contains__(self, value: object) -> bool:
-        """Проверяет принадлежность числа вычислением, без перебора."""
         if not isinstance(value, int):
             return False
 
@@ -64,12 +56,10 @@ class StepRange:
         return in_bounds and (value - self.start) % self.step == 0
 
     def __repr__(self) -> str:
-        """Возвращает строку, похожую на код создания объекта."""
         return f"StepRange({self.start}, {self.stop}, {self.step})"
 
 
 def contains_by_loop(numbers: StepRange, value: int) -> tuple[bool, int]:
-    """Ищет value перебором и возвращает (найдено, число сравнений)."""
     comparisons = 0
     for item in numbers:
         comparisons += 1
@@ -79,7 +69,6 @@ def contains_by_loop(numbers: StepRange, value: int) -> tuple[bool, int]:
 
 
 def contains_by_formula(numbers: StepRange, value: int) -> tuple[bool, int]:
-    """Проверяет value через __contains__ и возвращает (найдено, число сравнений)."""
     comparisons = 3
     return value in numbers, comparisons
 
