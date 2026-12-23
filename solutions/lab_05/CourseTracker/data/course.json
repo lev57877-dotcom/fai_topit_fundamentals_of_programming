@@ -1,0 +1,71 @@
+{
+    "students": [
+        {
+            "student_id": "s001",
+            "full_name": "Анна Смирнова",
+            "group": "P3120",
+            "registered_at": "2026-12-23T07:58:13.400654",
+            "is_active": true
+        },
+        {
+            "student_id": "s002",
+            "full_name": "Иван Петров",
+            "group": "P3121",
+            "registered_at": "2026-12-23T07:58:29.210897",
+            "is_active": true
+        }
+    ],
+    "laboratories": [
+        {
+            "laboratory_id": "lab_01",
+            "title": "Базовые типы",
+            "description": "Типы данных Python",
+            "max_score": 100.0,
+            "due_date": "2026-10-15",
+            "tags": [
+                "python",
+                "types"
+            ]
+        },
+        {
+            "laboratory_id": "lab_02",
+            "title": "Циклы",
+            "description": "",
+            "max_score": 50.0,
+            "due_date": "2026-10-20",
+            "tags": [
+                "loops",
+                "python"
+            ]
+        }
+    ],
+    "submissions": [
+        {
+            "student_id": "s001",
+            "laboratory_id": "lab_01",
+            "attempt": 1,
+            "score": 70.0,
+            "submitted_at": "2026-12-23T08:00:44.122399",
+            "comment": "Не пройдены проверки",
+            "status": "rejected"
+        },
+        {
+            "student_id": "s001",
+            "laboratory_id": "lab_01",
+            "attempt": 2,
+            "score": 95.0,
+            "submitted_at": "2026-12-23T08:00:53.251933",
+            "comment": "Исправил",
+            "status": "accepted"
+        },
+        {
+            "student_id": "s002",
+            "laboratory_id": "lab_01",
+            "attempt": 1,
+            "score": 95.0,
+            "submitted_at": "2026-12-23T08:01:18.052773",
+            "comment": "",
+            "status": "submitted"
+        }
+    ]
+}
